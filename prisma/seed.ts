@@ -8,14 +8,14 @@ const DAY = 24 * HOUR;
 const at = (offsetMs: number) => new Date(Date.now() + offsetMs);
 
 const games = [
-  { slug: "counter-strike-2", name: "Counter-Strike 2", aliases: "cs2,csgo,كاونتر", steamAppId: 730, genre: "تصويب", cover: "from-amber-700 to-gray-900" },
-  { slug: "baldurs-gate-3", name: "Baldur's Gate 3", aliases: "bg3,بالدرز", steamAppId: 1086940, genre: "تقمص أدوار", cover: "from-red-900 to-gray-900" },
-  { slug: "dota-2", name: "Dota 2", aliases: "dota,دوتا", steamAppId: 570, genre: "MOBA", cover: "from-rose-800 to-gray-900" },
-  { slug: "rust", name: "Rust", aliases: "راست", steamAppId: 252490, genre: "نجاة", cover: "from-emerald-800 to-gray-900" },
-  { slug: "apex-legends", name: "Apex Legends", aliases: "apex,ابكس", steamAppId: 1172470, genre: "باتل رويال", cover: "from-purple-800 to-gray-900" },
-  { slug: "cyberpunk-2077", name: "Cyberpunk 2077", aliases: "cyberpunk,سايبربنك", steamAppId: 1091500, genre: "أكشن", cover: "from-yellow-600 to-blue-950" },
-  { slug: "fortnite", name: "Fortnite", aliases: "فورتنايت", steamAppId: null, genre: "باتل رويال", cover: "from-blue-800 to-gray-900" },
-  { slug: "valorant", name: "Valorant", aliases: "فالورانت", steamAppId: null, genre: "تصويب", cover: "from-red-600 to-gray-900" },
+  { slug: "counter-strike-2", name: "Counter-Strike 2", aliases: "cs2,csgo,كاونتر", steamAppId: 730, genre: "تصويب", cover: "amber" },
+  { slug: "baldurs-gate-3", name: "Baldur's Gate 3", aliases: "bg3,بالدرز", steamAppId: 1086940, genre: "تقمص أدوار", cover: "red" },
+  { slug: "dota-2", name: "Dota 2", aliases: "dota,دوتا", steamAppId: 570, genre: "MOBA", cover: "rose" },
+  { slug: "rust", name: "Rust", aliases: "راست", steamAppId: 252490, genre: "نجاة", cover: "emerald" },
+  { slug: "apex-legends", name: "Apex Legends", aliases: "apex,ابكس", steamAppId: 1172470, genre: "باتل رويال", cover: "purple" },
+  { slug: "cyberpunk-2077", name: "Cyberpunk 2077", aliases: "cyberpunk,سايبربنك", steamAppId: 1091500, genre: "أكشن", cover: "yellow" },
+  { slug: "fortnite", name: "Fortnite", aliases: "فورتنايت", steamAppId: null, genre: "باتل رويال", cover: "blue" },
+  { slug: "valorant", name: "Valorant", aliases: "فالورانت", steamAppId: null, genre: "تصويب", cover: "crimson" },
 ];
 
 type U = {

@@ -1,3 +1,4 @@
+import { coverClass } from "@/lib/covers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -25,7 +26,7 @@ async function GameContent({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <>
-      <div className={`flex flex-wrap items-end gap-5 rounded-2xl bg-gradient-to-br p-6 ${game.cover}`}>
+      <div className={`flex flex-wrap items-end gap-5 rounded-2xl bg-gradient-to-br p-6 ${coverClass(game.cover)}`}>
         <div className="flex-1">
           <div className="flex items-center gap-2 text-[13px] text-gray-300">
             <SourceTag source={game.steamAppId ? "STEAM" : "MANUAL"} />

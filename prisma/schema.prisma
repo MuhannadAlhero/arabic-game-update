@@ -13,7 +13,7 @@ model Game {
   name       String
   aliases    String   @default("") // أسماء مختصرة مفصولة بفواصل، مثل "cs2,csgo"
   steamAppId Int?     @unique
-  cover      String   // تدرّج لوني مؤقت لين تجي صور الألعاب
+  cover      String   @default("slate") // مفتاح لون من src/lib/covers.ts
   genre      String
   createdAt  DateTime @default(now())
   updates    Update[]

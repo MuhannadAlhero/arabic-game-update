@@ -1,3 +1,4 @@
+import { coverClass } from "@/lib/covers";
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -29,7 +30,7 @@ async function HomeContent() {
         {featured ? (
           <Link
             href={`/updates/${featured.id}`}
-            className={`flex min-h-64 flex-col justify-end rounded-2xl bg-gradient-to-br p-6 ${featured.game.cover}`}
+            className={`flex min-h-64 flex-col justify-end rounded-2xl bg-gradient-to-br p-6 ${coverClass(featured.game.cover)}`}
           >
             <div className="flex flex-wrap items-center gap-2 text-[13px] text-gray-300">
               <SizeTag size={featured.size} />
