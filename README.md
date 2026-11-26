@@ -45,7 +45,6 @@ npm test
 4. ⏳ لوحة تحكم كاملة (إضافة وتعديل ومراجعة)
 5. ⏳ ملخصات عربية بالذكاء الاصطناعي
 
-التصميم الكامل موجود في [`docs/design.md`](docs/design.md)، والرسم المبدئي في [`mockup/index.html`](mockup/index.html).
 
 ---
 
