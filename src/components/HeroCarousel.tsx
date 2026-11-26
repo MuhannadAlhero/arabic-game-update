@@ -41,7 +41,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="أبرز التحديثات"
-      className="relative min-h-72 overflow-hidden rounded-2xl border border-line"
+      className="relative min-h-72 min-w-0 overflow-hidden rounded-2xl border border-line"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

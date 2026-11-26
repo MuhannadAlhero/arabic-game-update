@@ -1,4 +1,5 @@
 // الألعاب اللي يتابعها الموقع. التحديثات نفسها تنسحب من Steam بالأمر: npm run sync:steam
+// تقدر تضيف ألعاب ثانية من لوحة التحكم بعدين.
 import "dotenv/config";
 import { prisma } from "../src/lib/db";
 
@@ -20,18 +21,11 @@ export const GAMES = [
 ];
 
 async function main() {
-  const url = process.env.DATABASE_URL ?? "";
-  // حماية: هذا الملف يمسح الجداول، فما يشتغل إلا على قاعدة SQLite محلية
-  if (process.env.NODE_ENV === "production" || !url.startsWith("file:")) {
-    throw new Error(`Refusing to seed: DATABASE_URL must be a local SQLite file (got "${url.split(":")[0]}:")`);
+  // آمن على أي قاعدة بيانات (حتى الإنتاج): يضيف الألعاب الناقصة ويحدّث بياناتها، وما يحذف أي شي
+  for (const g of GAMES) {
+    await prisma.game.upsert({ where: { slug: g.slug }, update: g, create: g });
   }
-  await prisma.comment.deleteMany();
-  await prisma.follow.deleteMany();
-  await prisma.update.deleteMany();
-  await prisma.user.deleteMany();
-  await prisma.game.deleteMany();
-  for (const g of GAMES) await prisma.game.create({ data: g });
-  console.log(`✓ ${GAMES.length} لعبة. شغّل الحين: npm run sync:steam`);
+  console.log(`✓ ${GAMES.length} لعبة جاهزة. شغّل الحين: npm run sync:steam`);
 }
 
 main().finally(() => prisma.$disconnect());

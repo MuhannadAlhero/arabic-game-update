@@ -42,7 +42,7 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
         </Link>{" "}
         ← التحديثات
       </div>
-      <h1 dir="auto" className="mb-1.5 mt-1 text-start text-3xl font-bold">{u.title}</h1>
+      <h1 dir="auto" className="mb-1.5 mt-1 text-start text-2xl font-bold sm:text-3xl">{u.title}</h1>
       <div className="flex flex-wrap items-center gap-2 text-[13px] text-gray-300">
         {!future && isNew(u.publishedAt, now) && <NewBadge />}
         <CategoryTag category={u.category} />
@@ -61,8 +61,8 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
         </div>
       )}
     </GameBanner>
-    <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
-      <article className="rise">
+    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <article className="rise min-w-0">
 
         <div className="rounded-xl border border-[#1e4b66] bg-[#0f1f2b] px-4 py-3.5">
           {u.summaryAr ? (

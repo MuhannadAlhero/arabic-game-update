@@ -8,6 +8,7 @@ export default defineConfig({
     seed: "tsx prisma/seed.ts",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    // الأوامر (migrate) تستخدم الاتصال المباشر؛ الموقع نفسه يستخدم الاتصال المُجمّع (pooled) في src/lib/db.ts
+    url: process.env["DIRECT_URL"] ?? process.env["DATABASE_URL"],
   },
 });

@@ -29,7 +29,7 @@ export function AdminShell({
 }) {
   const TitleIcon = editing ? PenLine : (items.find((i) => i.key === active)?.icon ?? LayoutDashboard);
   return (
-    <div className="grid gap-6 md:grid-cols-[210px_1fr]">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-[210px_minmax(0,1fr)]">
       <aside className="flex flex-row flex-wrap gap-1 md:sticky md:top-24 md:flex-col md:self-start">
         {items.map((i) => (
           <Link

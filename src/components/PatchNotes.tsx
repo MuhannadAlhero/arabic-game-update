@@ -100,7 +100,7 @@ export function PatchNotes({ raw }: { raw: string }) {
   const blocks = parseBBCode(raw);
   if (blocks.length === 0) return <p className="text-muted">ما فيه تفاصيل لهذا التحديث.</p>;
   return (
-    <div dir="ltr" className="text-left text-[15px] leading-7 text-[#c9d1d9]">
+    <div dir="ltr" className="text-left text-[15px] leading-7 text-[#c9d1d9] [overflow-wrap:anywhere]">
       {blocks.map((b, i) => (
         <BlockView key={i} b={b} />
       ))}

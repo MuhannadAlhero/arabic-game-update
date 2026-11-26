@@ -58,7 +58,7 @@ export function UpdateForm({ initial, games }: { initial: UpdateFormValues; game
         </p>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SelectField
           label="اللعبة"
           name="gameId"
@@ -123,7 +123,7 @@ export function UpdateForm({ initial, games }: { initial: UpdateFormValues; game
             error={e.originalText}
             hint="نص عادي، وتقدر تحط صورة بهالشكل: [img]https://رابط-الصورة[/img]"
           />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <TextField label="رابط المصدر (اختياري)" name="sourceUrl" dir="ltr" defaultValue={val("sourceUrl")} error={e.sourceUrl} />
             <TextField label="رابط صورة التحديث (اختياري)" name="imageUrl" dir="ltr" defaultValue={val("imageUrl")} error={e.imageUrl} />
           </div>

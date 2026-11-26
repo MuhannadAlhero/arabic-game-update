@@ -18,7 +18,7 @@ export function CardsSkeleton({ count = 8 }: { count?: number }) {
 export function HomeSkeleton() {
   return (
     <div aria-busy="true" aria-label="جاري التحميل">
-      <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[1.6fr_1fr]">
         <div className="skeleton min-h-72 rounded-2xl" />
         <div className="flex flex-col gap-2.5">
           {[0, 1, 2].map((i) => (

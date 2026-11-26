@@ -1,5 +1,6 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { logIn, signUp, type FieldErrors } from "@/lib/auth/accounts";
 import { endSession, startSession } from "@/lib/auth/current";
@@ -21,7 +22,9 @@ export async function signUpAction(_prev: AuthState, fd: FormData): Promise<Auth
 
 export async function logInAction(_prev: AuthState, fd: FormData): Promise<AuthState> {
   const email = str(fd, "email");
-  const r = await logIn({ email, password: str(fd, "password") });
+  // Vercel يحط عنوان الزائر الحقيقي أول قيمة في x-forwarded-for
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || null;
+  const r = await logIn({ email, password: str(fd, "password"), ip });
   if (!r.ok) return { error: r.error, values: { email } };
   await startSession(r.userId);
   redirect(safeNext(fd));

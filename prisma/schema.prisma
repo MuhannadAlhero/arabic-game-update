@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model Game {
@@ -102,4 +102,13 @@ model Follow {
   createdAt DateTime @default(now())
 
   @@id([userId, gameId])
+}
+
+// محاولات الدخول الفاشلة: للحد من تخمين كلمات المرور
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  key       String // "email:..." أو "ip:..."
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
 }

@@ -12,7 +12,7 @@ const links = [
 /** نفس الروابط بدون تلوين الصفحة الحالية — تبان لحظة لين يجهز المكوّن الحقيقي */
 export function NavLinksFallback() {
   return (
-    <nav className="flex gap-4 text-[15px] text-muted">
+    <nav className="flex gap-4 whitespace-nowrap text-[15px] text-muted">
       {links.map((l) => (
         <Link key={l.href} href={l.href} className="py-1 hover:text-ink">
           {l.label}
@@ -26,7 +26,7 @@ export function NavLinksFallback() {
 export function NavLinks() {
   const pathname = usePathname() ?? "/";
   return (
-    <nav className="flex gap-4 text-[15px]">
+    <nav className="flex gap-4 whitespace-nowrap text-[15px]">
       {links.map((l) => {
         const active = l.match(pathname);
         return (

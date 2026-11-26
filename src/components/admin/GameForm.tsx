@@ -39,7 +39,7 @@ export function GameForm({ initial }: { initial: GameFormValues }) {
     <form key={state.tries ?? 0} action={action} className="space-y-4 rounded-2xl border border-line bg-panel p-5">
       {initial.id && <input type="hidden" name="id" value={initial.id} />}
       {state.error && <p role="alert" className="rounded-[10px] bg-hot/10 px-3 py-2 text-sm text-hot">{state.error}</p>}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <TextField label="اسم اللعبة" name="name" required defaultValue={v.name} error={e.name} />
         <TextField
           label="الرابط"

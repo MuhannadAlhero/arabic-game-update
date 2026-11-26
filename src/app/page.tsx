@@ -52,10 +52,10 @@ async function HomeContent() {
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[1.6fr_1fr]">
         <HeroCarousel slides={featured.map((u) => toSlide(u, now))} />
         {upcoming.length ? (
-          <div id="upcoming" className="flex scroll-mt-20 flex-col gap-2.5">
+          <div id="upcoming" className="flex min-w-0 scroll-mt-20 flex-col gap-2.5">
             <div className="flex items-center gap-2 text-sm font-bold text-muted">
               <Hourglass className="size-4 text-warn" aria-hidden="true" /> التحديثات القادمة
             </div>
@@ -64,7 +64,7 @@ async function HomeContent() {
             ))}
           </div>
         ) : (
-          <div id="upcoming" className="flex scroll-mt-20 flex-col gap-2.5">
+          <div id="upcoming" className="flex min-w-0 scroll-mt-20 flex-col gap-2.5">
             <div className="flex items-center gap-2 text-sm font-bold text-muted">
               <span className="pulse size-2 rounded-full bg-accent text-accent" aria-hidden="true" /> نزل حديثاً
             </div>

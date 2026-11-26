@@ -32,11 +32,48 @@ export async function signUp(input: SignupInput): Promise<{ ok: true; userId: st
 
 const LOGIN_ERROR = "الإيميل أو كلمة المرور غلط";
 
-export async function logIn({ email, password }: { email: string; password: string }): Promise<{ ok: true; userId: string } | { ok: false; error: string }> {
-  if (password.length > 256) return { ok: false, error: LOGIN_ERROR };
-  const user = await prisma.user.findUnique({ where: { email: email.trim().toLowerCase() } });
+// حد محاولات الدخول الفاشلة خلال ١٥ دقيقة
+const WINDOW_MS = 15 * 60_000;
+const MAX_PER_EMAIL = 5;
+const MAX_PER_IP = 20;
+const TOO_MANY = "محاولات كثيرة. جرّب بعد ١٥ دقيقة";
+
+async function failuresSince(key: string, since: Date) {
+  return prisma.loginAttempt.count({ where: { key, createdAt: { gt: since } } });
+}
+
+export async function logIn({
+  email,
+  password,
+  ip,
+  now = new Date(),
+}: {
+  email: string;
+  password: string;
+  ip?: string | null;
+  now?: Date;
+}): Promise<{ ok: true; userId: string } | { ok: false; error: string }> {
+  const normalized = email.trim().toLowerCase();
+  const emailKey = `email:${normalized}`;
+  const ipKey = ip ? `ip:${ip}` : null;
+
+  const since = new Date(now.getTime() - WINDOW_MS);
+  const [byEmail, byIp] = await Promise.all([failuresSince(emailKey, since), ipKey ? failuresSince(ipKey, since) : 0]);
+  if (byEmail >= MAX_PER_EMAIL || byIp >= MAX_PER_IP) return { ok: false, error: TOO_MANY };
+
+  const fail = async () => {
+    await prisma.loginAttempt.createMany({
+      data: [{ key: emailKey, createdAt: now }, ...(ipKey ? [{ key: ipKey, createdAt: now }] : [])],
+    });
+    return { ok: false as const, error: LOGIN_ERROR };
+  };
+
+  if (password.length > 256) return fail();
+  const user = await prisma.user.findUnique({ where: { email: normalized } });
   // نقارن دايماً (حتى لو الحساب مو موجود) عشان ما نكشف الإيميلات المسجّلة من وقت الرد
   const valid = await verifyPassword(password, user?.passwordHash ?? (await dummyHash()));
-  if (!user || !valid) return { ok: false, error: LOGIN_ERROR };
+  if (!user || !valid) return fail();
+
+  await prisma.loginAttempt.deleteMany({ where: { key: emailKey } });
   return { ok: true, userId: user.id };
 }

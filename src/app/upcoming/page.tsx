@@ -65,7 +65,7 @@ async function UpcomingContent() {
     <>
       <SectionTitle icon={CalendarDays}>مواعيد معلنة</SectionTitle>
       {upcoming.length ? (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {upcoming.map((u, i) => (
             <UpcomingCard key={u.id} u={u} now={now} index={i} />
           ))}

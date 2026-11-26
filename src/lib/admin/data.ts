@@ -86,7 +86,7 @@ export function listUpdatesAdmin(filter: UpdateFilter = {}, take = 50) {
   if (filter.summary === "missing") where.summaryAr = null;
   if (filter.summary === "draft") where.summaryStatus = "AI_DRAFT";
   if (filter.summary === "reviewed") where.summaryStatus = "REVIEWED";
-  if (filter.q?.trim()) where.title = { contains: filter.q.trim() };
+  if (filter.q?.trim()) where.title = { contains: filter.q.trim(), mode: "insensitive" };
   return prisma.update.findMany({
     where,
     orderBy: { publishedAt: "desc" },
