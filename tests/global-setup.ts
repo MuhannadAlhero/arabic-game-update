@@ -6,6 +6,6 @@ import { rmSync } from "node:fs";
 export default function setup() {
   const env = { ...process.env, DATABASE_URL: "file:./test.db" };
   for (const f of ["test.db", "test.db-journal"]) rmSync(f, { force: true });
-  execSync("npx prisma migrate deploy", { env, stdio: "ignore" });
-  execSync("npx prisma db seed", { env, stdio: "ignore" });
+  execSync("npx prisma migrate deploy", { env, stdio: "pipe" });
+  execSync("npx tsx tests/fixtures/demo-seed.ts", { env, stdio: "pipe" });
 }

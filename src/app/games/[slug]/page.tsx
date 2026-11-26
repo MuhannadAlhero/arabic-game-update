@@ -9,6 +9,7 @@ import { SectionTitle } from "@/components/Section";
 import { PageSkeleton } from "@/components/Skeletons";
 import { SourceTag } from "@/components/Tags";
 import { isHot, isNew } from "@/lib/badges";
+import { parseBBCode, toPlainText } from "@/lib/bbcode";
 import { coverGlow } from "@/lib/covers";
 import { timeAgoAr } from "@/lib/format";
 import { getGameBySlug } from "@/lib/queries";
@@ -71,7 +72,12 @@ async function GameContent({ params }: { params: Promise<{ slug: string }> }) {
                 <SourceTag source={u.source} />
                 {!future && <span>{timeAgoAr(u.publishedAt, now)}</span>}
               </div>
-              <div className="my-1 font-medium">{u.title}</div>
+              <div dir="auto" className="my-1 text-start font-medium">{u.title}</div>
+              {!u.summaryAr && (
+                <p dir="ltr" className="mb-1.5 line-clamp-2 text-left text-[13px] text-muted">
+                  {toPlainText(parseBBCode(u.originalText), 160)}
+                </p>
+              )}
               {future ? (
                 <Countdown target={u.publishedAt.toISOString()} serverNow={now.toISOString()} compact />
               ) : (

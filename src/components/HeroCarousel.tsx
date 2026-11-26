@@ -69,8 +69,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 <span>{s.timeAgo}</span>
                 <span>· 💬 {s.comments}</span>
               </div>
-              <h1 className="mt-1.5 text-2xl font-bold sm:text-3xl">
-                {s.gameName} — {s.title}
+              <h1 dir="auto" className="mt-1.5 text-start text-2xl font-bold sm:text-3xl">
+                {s.title}
               </h1>
             </div>
           </Link>

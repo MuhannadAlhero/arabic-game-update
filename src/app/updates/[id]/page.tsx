@@ -7,6 +7,7 @@ import { Countdown } from "@/components/Countdown";
 import { GameBanner } from "@/components/GameBanner";
 import { SectionTitle } from "@/components/Section";
 import { PageSkeleton } from "@/components/Skeletons";
+import { PatchNotes } from "@/components/PatchNotes";
 import { Summary } from "@/components/Summary";
 import { SizeTag, SourceTag } from "@/components/Tags";
 import { isNew } from "@/lib/badges";
@@ -33,14 +34,14 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-    <GameBanner game={u.game} tall={false}>
+    <GameBanner game={u.game} image={u.imageUrl} tall={false}>
       <div className="text-[13px] text-gray-300">
         <Link href={`/games/${u.game.slug}`} className="hover:text-accent">
           {u.game.name}
         </Link>{" "}
         ← التحديثات
       </div>
-      <h1 className="mb-1.5 mt-1 text-3xl font-bold">{u.title}</h1>
+      <h1 dir="auto" className="mb-1.5 mt-1 text-start text-3xl font-bold">{u.title}</h1>
       <div className="flex flex-wrap items-center gap-2 text-[13px] text-gray-300">
         {!future && isNew(u.publishedAt, now) && <NewBadge />}
         <CategoryTag category={u.category} />
@@ -62,7 +63,7 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
     <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
       <article className="rise">
 
-        <div className="mt-4 rounded-xl border border-[#1e4b66] bg-[#0f1f2b] px-4 py-3.5">
+        <div className="rounded-xl border border-[#1e4b66] bg-[#0f1f2b] px-4 py-3.5">
           {u.summaryAr ? (
             <>
               <div className="text-xs text-accent2">
@@ -71,17 +72,24 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
               <Summary text={u.summaryAr} />
             </>
           ) : (
-            <div className="text-muted">الملخص العربي قيد الإعداد — تقدر تقرأ النص الأصلي تحت.</div>
+            <div className="text-muted">✦ الملخص العربي جاي قريباً — وتحت تفاصيل التحديث الرسمية كاملة بالصور.</div>
           )}
         </div>
 
-        <SectionTitle>النص الأصلي</SectionTitle>
-        <pre
-          dir="ltr"
-          className="whitespace-pre-wrap rounded-[10px] border border-line bg-bg p-3.5 text-left font-mono text-[13px] text-[#b7c0cc]"
+        <SectionTitle
+          note={
+            u.sourceUrl ? (
+              <a href={u.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent2 hover:underline">
+                الإعلان على Steam ↗
+              </a>
+            ) : undefined
+          }
         >
-          {u.originalText}
-        </pre>
+          📜 التفاصيل الرسمية
+        </SectionTitle>
+        <div className="rounded-2xl border border-line bg-panel p-5">
+          <PatchNotes raw={u.originalText} />
+        </div>
 
         <SectionTitle note={`${u.comments.length.toLocaleString("ar")} تعليق`}>النقاش</SectionTitle>
         <div className="rounded-2xl border border-line bg-panel p-4">

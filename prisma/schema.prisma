@@ -31,6 +31,7 @@ model Update {
   originalText  String
   source        String    // STEAM | MANUAL
   sourceUrl     String?
+  imageUrl      String?   // أول صورة في الإعلان
   size          String    @default("MINOR") // MAJOR | MINOR | PATCH
   category      String    @default("GENERAL") // SEASON | BALANCE | PATCH | EXPANSION | EVENT | GENERAL
   publishedAt   DateTime
