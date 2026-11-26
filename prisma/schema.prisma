@@ -15,6 +15,7 @@ model Game {
   steamAppId Int?     @unique
   cover      String   @default("slate") // مفتاح لون من src/lib/covers.ts
   genre      String
+  imageUrl   String?  // صورة يدوية للألعاب اللي مو على Steam
   createdAt  DateTime @default(now())
   updates    Update[]
   follows    Follow[]
@@ -31,6 +32,7 @@ model Update {
   source        String    // STEAM | MANUAL
   sourceUrl     String?
   size          String    @default("MINOR") // MAJOR | MINOR | PATCH
+  category      String    @default("GENERAL") // SEASON | BALANCE | PATCH | EXPANSION | EVENT | GENERAL
   publishedAt   DateTime
   isUpcoming    Boolean   @default(false)
   externalId    String?   @unique

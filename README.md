@@ -1,4 +1,4 @@
-# باتش. — تحديثات الألعاب بالعربي
+# جيمر نيوز — تحديثات الألعاب بالعربي
 
 موقع عربي يجمع أخبار وتحديثات الألعاب في مكان واحد: كل تحديث له ملخص عربي، والنص الأصلي كامل، ونقاش بين اللاعبين.
 
@@ -6,7 +6,10 @@
 
 ## الميزات
 
-- الرئيسية: أبرز تحديث، والتحديثات القادمة مع عدّاد الأيام، وآخر التحديثات
+- **الرئيسية:** عرض متحرك لأكبر التحديثات، وشريط "عاجل" يمر باستمرار، وعدّاد تنازلي حي للتحديثات القادمة (يصير أحمر قبل الموعد بأقل من ٢٤ ساعة)
+- **صور الألعاب الرسمية** من Steam (غلاف، صورة كبيرة، وشعار اللعبة)، مع صورة يدوية للألعاب اللي مو على Steam
+- **شارات:** "جديد" لآخر ٦ ساعات، 🔥 للنقاشات الحارة، وتصنيف بالأيقونات (موسم جديد 🏆، توازن ⚖️، إصلاحات 🔧، توسعة 🗺️، فعالية 🎉)
+- **حركات:** توهّج بلون اللعبة، وتكبير الصورة عند المرور، ودخول متتابع للبطاقات، وهياكل تحميل — وكلها تتوقف مع إعداد "تقليل الحركة"
 - صفحة لكل لعبة فيها كل تحديثاتها بخط زمني
 - صفحة لكل تحديث: ملخص عربي، والنص الأصلي، والتعليقات
 - بحث بالاسم العربي أو الإنجليزي أو المختصر (مثل `cs2`)
@@ -48,6 +51,6 @@ npm test
 
 ## English
 
-**Patch.** is an Arabic (RTL) gaming news site focused on game updates. Each update gets an Arabic summary, the original patch notes, and a comment thread. Steam updates will be fetched automatically, with manual entries for upcoming updates and non-Steam games.
+**Gamer News** (جيمر نيوز) is an Arabic (RTL) gaming news site focused on game updates. Each update gets an Arabic summary, the original patch notes, and a comment thread. Steam updates will be fetched automatically, with manual entries for upcoming updates and non-Steam games.
 
 Built with Next.js 16, TypeScript, Tailwind CSS 4, Prisma 7 (SQLite locally, PostgreSQL in production) and Vitest.

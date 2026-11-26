@@ -25,9 +25,9 @@ describe("searchGames", () => {
 describe("getUpcomingUpdates", () => {
   it("يرجع القادمة فقط، الأقرب أولاً، ويستبعد اللي تاريخها فات", async () => {
     const r = await getUpcomingUpdates(10);
-    expect(r.length).toBe(3);
+    expect(r.length).toBe(4);
     expect(r.every((u) => u.publishedAt > new Date())).toBe(true);
-    expect(r.map((u) => u.game.slug)).toEqual(["fortnite", "counter-strike-2", "valorant"]);
+    expect(r.map((u) => u.game.slug)).toEqual(["dota-2", "fortnite", "counter-strike-2", "valorant"]);
     expect(r.some((u) => u.title.includes("كان قادماً"))).toBe(false);
   });
 });

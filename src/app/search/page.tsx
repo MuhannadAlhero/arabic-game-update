@@ -1,13 +1,13 @@
 import { Suspense } from "react";
 import { GameGrid } from "@/components/GameGrid";
-import { Loading } from "@/components/Section";
+import { CardsSkeleton } from "@/components/Skeletons";
 import { searchGames } from "@/lib/queries";
 
 export const metadata = { title: "البحث" };
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<CardsSkeleton />}>
       <Results searchParams={searchParams} />
     </Suspense>
   );

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { Loading } from "@/components/Section";
+import { CardsSkeleton } from "@/components/Skeletons";
 import { SourceTag } from "@/components/Tags";
 import { timeAgoAr } from "@/lib/format";
 import { getAdminStats, getLatestUpdates } from "@/lib/queries";
@@ -12,7 +12,7 @@ const menu = ["نظرة عامة", "الألعاب", "التحديثات", "+ ت
 
 export default function AdminPage() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<CardsSkeleton />}>
       <AdminContent />
     </Suspense>
   );

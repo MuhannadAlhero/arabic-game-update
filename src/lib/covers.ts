@@ -19,3 +19,20 @@ export const COVER_KEYS = Object.keys(COVERS) as CoverKey[];
 export function coverClass(key: string): string {
   return key in COVERS ? COVERS[key as CoverKey] : COVERS.slate;
 }
+
+// لون التوهّج حول البطاقة لما تمر عليها بالماوس
+const GLOWS: Record<CoverKey, string> = {
+  slate: "#64748b",
+  amber: "#f59e0b",
+  red: "#ef4444",
+  rose: "#f43f5e",
+  emerald: "#10b981",
+  purple: "#a855f7",
+  yellow: "#eab308",
+  blue: "#3b82f6",
+  crimson: "#dc2626",
+};
+
+export function coverGlow(key: string): string {
+  return key in GLOWS ? GLOWS[key as CoverKey] : GLOWS.slate;
+}

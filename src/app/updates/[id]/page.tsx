@@ -2,15 +2,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { Loading, SectionTitle } from "@/components/Section";
+import { CategoryTag, NewBadge } from "@/components/Badges";
+import { Countdown } from "@/components/Countdown";
+import { GameBanner } from "@/components/GameBanner";
+import { SectionTitle } from "@/components/Section";
+import { PageSkeleton } from "@/components/Skeletons";
 import { Summary } from "@/components/Summary";
 import { SizeTag, SourceTag } from "@/components/Tags";
+import { isNew } from "@/lib/badges";
 import { timeAgoAr } from "@/lib/format";
 import { getUpdateById } from "@/lib/queries";
 
 export default function UpdatePage({ params }: PageProps<"/updates/[id]">) {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<PageSkeleton />}>
       <UpdateContent params={params} />
     </Suspense>
   );
@@ -27,25 +32,35 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
   const future = u.publishedAt > now;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
-      <article>
-        <div className="text-[13px] text-muted">
-          <Link href={`/games/${u.game.slug}`} className="hover:text-accent">
-            {u.game.name}
-          </Link>{" "}
-          ← التحديثات
+    <>
+    <GameBanner game={u.game} tall={false}>
+      <div className="text-[13px] text-gray-300">
+        <Link href={`/games/${u.game.slug}`} className="hover:text-accent">
+          {u.game.name}
+        </Link>{" "}
+        ← التحديثات
+      </div>
+      <h1 className="mb-1.5 mt-1 text-3xl font-bold">{u.title}</h1>
+      <div className="flex flex-wrap items-center gap-2 text-[13px] text-gray-300">
+        {!future && isNew(u.publishedAt, now) && <NewBadge />}
+        <CategoryTag category={u.category} />
+        <SizeTag size={u.size} />
+        <SourceTag source={u.source} />
+        <span>{future ? `موعده ${timeAgoAr(u.publishedAt, now)}` : `نُشر ${timeAgoAr(u.publishedAt, now)}`}</span>
+        {u.sourceUrl && (
+          <a href={u.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent2">
+            المصدر ↗
+          </a>
+        )}
+      </div>
+      {future && (
+        <div className="mt-3">
+          <Countdown target={u.publishedAt.toISOString()} serverNow={now.toISOString()} />
         </div>
-        <h1 className="mb-1.5 mt-1 text-3xl font-bold">{u.title}</h1>
-        <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
-          <SizeTag size={u.size} />
-          <SourceTag source={u.source} />
-          <span>{future ? `موعده ${timeAgoAr(u.publishedAt, now)}` : `نُشر ${timeAgoAr(u.publishedAt, now)}`}</span>
-          {u.sourceUrl && (
-            <a href={u.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent2">
-              المصدر ↗
-            </a>
-          )}
-        </div>
+      )}
+    </GameBanner>
+    <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
+      <article className="rise">
 
         <div className="mt-4 rounded-xl border border-[#1e4b66] bg-[#0f1f2b] px-4 py-3.5">
           {u.summaryAr ? (
@@ -103,5 +118,6 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
         </div>
       </aside>
     </div>
+    </>
   );
 }

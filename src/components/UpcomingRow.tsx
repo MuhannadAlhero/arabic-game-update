@@ -1,25 +1,31 @@
 import Link from "next/link";
-import { daysUntil } from "@/lib/format";
+import { coverClass, coverGlow } from "@/lib/covers";
+import { gameArt } from "@/lib/images";
 import type { UpdateWithGame } from "@/lib/queries";
-import { SourceTag } from "./Tags";
+import { CategoryTag } from "./Badges";
+import { Countdown } from "./Countdown";
+import { GameImage } from "./GameImage";
 
-export function UpcomingRow({ u, now }: { u: UpdateWithGame; now: Date }) {
-  const days = daysUntil(u.publishedAt, now);
+export function UpcomingRow({ u, now, index = 0 }: { u: UpdateWithGame; now: Date; index?: number }) {
+  const art = gameArt(u.game);
   return (
     <Link
       href={`/updates/${u.id}`}
-      className="flex items-center gap-3 rounded-xl border border-line bg-panel px-3.5 py-3 hover:border-warn"
+      className="glow-card rise flex items-center gap-3 overflow-hidden rounded-xl border border-line bg-panel p-2.5"
+      style={{ "--glow": coverGlow(u.game.cover), animationDelay: `${150 + index * 90}ms` } as React.CSSProperties}
     >
-      <div className="min-w-16 rounded-[10px] bg-panel2 px-2.5 py-1.5 text-center">
-        <b className="block text-xl text-accent2">{days.toLocaleString("ar")}</b>
-        <span className="text-[11px] text-muted">{days >= 3 && days <= 10 ? "أيام" : "يوم"}</span>
+      <div className={`relative size-16 shrink-0 overflow-hidden rounded-lg bg-gradient-to-br ${coverClass(u.game.cover)}`}>
+        <div className="zoom absolute inset-0">
+          <GameImage src={art?.card ?? null} alt="" />
+        </div>
       </div>
-      <div>
-        <div className="font-medium">
+      <div className="min-w-0 flex-1">
+        <div className="truncate font-medium">
           {u.game.name} — {u.title}
         </div>
-        <div className="mt-1 flex items-center gap-2 text-[13px] text-muted">
-          <SourceTag source={u.source} /> قادم
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          <CategoryTag category={u.category} />
+          <Countdown target={u.publishedAt.toISOString()} serverNow={now.toISOString()} compact />
         </div>
       </div>
     </Link>

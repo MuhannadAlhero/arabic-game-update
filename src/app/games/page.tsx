@@ -1,14 +1,14 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { GameGrid } from "@/components/GameGrid";
-import { Loading } from "@/components/Section";
+import { CardsSkeleton } from "@/components/Skeletons";
 import { getAllGames } from "@/lib/queries";
 
 export const metadata = { title: "كل الألعاب" };
 
 export default function GamesPage() {
   return (
-    <Suspense fallback={<Loading />}>
+    <Suspense fallback={<CardsSkeleton />}>
       <AllGames />
     </Suspense>
   );
