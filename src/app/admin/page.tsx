@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { notFound, redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth/current";
 import { CardsSkeleton } from "@/components/Skeletons";
 import { SourceTag } from "@/components/Tags";
 import { timeAgoAr } from "@/lib/format";
@@ -20,6 +22,9 @@ export default function AdminPage() {
 
 async function AdminContent() {
   await connection();
+  const user = await getCurrentUser();
+  if (!user) redirect("/login?next=/admin");
+  if (user.role !== "ADMIN") notFound();
   const now = new Date();
   const [stats, updates] = await Promise.all([getAdminStats(now), getLatestUpdates(10, now)]);
   const cards = [
@@ -32,7 +37,7 @@ async function AdminContent() {
   return (
     <>
       <div className="mb-5 rounded-xl border border-[#5a4714] bg-[#2b2410] px-4 py-2.5 text-sm text-warn">
-        مؤقت: لوحة التحكم مفتوحة وللعرض فقط. الحماية بتسجيل الدخول والتعديل يجون في المرحلة الرابعة.
+        لوحة التحكم للعرض فقط حالياً — التعديل وإضافة التحديثات يدوياً يجون في المرحلة الرابعة.
       </div>
       <div className="grid gap-5 md:grid-cols-[210px_1fr]">
         <aside className="flex flex-row flex-wrap gap-1 md:flex-col">

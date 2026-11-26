@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { CategoryTag, HotBadge, NewBadge } from "@/components/Badges";
 import { Countdown } from "@/components/Countdown";
+import { FollowButton } from "@/components/FollowButton";
 import { GameBanner } from "@/components/GameBanner";
 import { SectionTitle } from "@/components/Section";
 import { PageSkeleton } from "@/components/Skeletons";
@@ -46,7 +47,9 @@ async function GameContent({ params }: { params: Promise<{ slug: string }> }) {
               {released.toLocaleString("ar")} تحديث منشور · {game._count.follows.toLocaleString("ar")} متابع
             </div>
           </div>
-          <span className="rounded-[10px] bg-accent/60 px-4 py-2 text-sm font-bold text-[#06210f]">★ تابع اللعبة (قريباً)</span>
+          <Suspense fallback={<div className="skeleton h-9 w-32 rounded-[10px]" />}>
+            <FollowButton gameId={game.id} back={`/games/${game.slug}`} />
+          </Suspense>
         </div>
       </GameBanner>
 

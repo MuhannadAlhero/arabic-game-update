@@ -9,6 +9,19 @@ const links = [
   { href: "/games", label: "كل الألعاب", match: (p: string) => p.startsWith("/games") },
 ];
 
+/** نفس الروابط بدون تلوين الصفحة الحالية — تبان لحظة لين يجهز المكوّن الحقيقي */
+export function NavLinksFallback() {
+  return (
+    <nav className="flex gap-4 text-[15px] text-muted">
+      {links.map((l) => (
+        <Link key={l.href} href={l.href} className="py-1 hover:text-ink">
+          {l.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
 /** روابط القائمة العلوية، والرابط الحالي يتلوّن بالأخضر وتحته خط */
 export function NavLinks() {
   const pathname = usePathname() ?? "/";

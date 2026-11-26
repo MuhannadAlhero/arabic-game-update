@@ -49,20 +49,50 @@ model User {
   email        String    @unique
   passwordHash String
   role         String    @default("USER") // USER | ADMIN
+  lastCommentAt DateTime? // لمنع التعليقات المتتالية بسرعة (يتحدث بخطوة وحدة ذرّية)
   createdAt    DateTime  @default(now())
   comments     Comment[]
   follows      Follow[]
+  sessions     Session[]
+  likes        CommentLike[]
+}
+
+model Session {
+  id        String   @id // sha256 للتوكن، والتوكن نفسه ما ينحفظ
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
 }
 
 model Comment {
-  id        String   @id @default(cuid())
+  id        String          @id @default(cuid())
   updateId  String
-  update    Update   @relation(fields: [updateId], references: [id], onDelete: Cascade)
+  update    Update          @relation(fields: [updateId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentId  String? // رد على تعليق (مستوى واحد فقط)
+  parent    Comment?        @relation("Replies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[]       @relation("Replies")
+  body      String
+  createdAt DateTime        @default(now())
+  likes     CommentLike[]
+
+  @@index([updateId])
+}
+
+model CommentLike {
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  body      String
+  commentId String
+  comment   Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
+
+  @@id([userId, commentId])
 }
+
 
 model Follow {
   userId    String

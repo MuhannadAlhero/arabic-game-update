@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { CategoryTag, NewBadge } from "@/components/Badges";
+import { CommentsSection } from "@/components/comments/CommentsSection";
 import { Countdown } from "@/components/Countdown";
+import { FollowButton } from "@/components/FollowButton";
 import { GameBanner } from "@/components/GameBanner";
 import { SectionTitle } from "@/components/Section";
 import { PageSkeleton } from "@/components/Skeletons";
@@ -21,8 +23,6 @@ export default function UpdatePage({ params }: PageProps<"/updates/[id]">) {
     </Suspense>
   );
 }
-
-const avatarColors = ["#4ade80", "#38bdf8", "#c084fc", "#fbbf24", "#f87171"];
 
 async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
   await connection();
@@ -91,35 +91,20 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
           <PatchNotes raw={u.originalText} />
         </div>
 
-        <SectionTitle note={`${u.comments.length.toLocaleString("ar")} تعليق`}>النقاش</SectionTitle>
-        <div className="rounded-2xl border border-line bg-panel p-4">
-          <div className="mb-3 rounded-[10px] border border-dashed border-line p-3 text-center text-sm text-muted">
-            قريباً: سجّل دخول عشان تعلّق وتتناقش
-          </div>
-          {u.comments.length === 0 && <p className="text-muted">ما فيه تعليقات للحين.</p>}
-          {u.comments.map((c, i) => (
-            <div key={c.id} className="flex gap-3 border-t border-line py-3">
-              <div
-                className="grid size-9 flex-none place-items-center rounded-full font-bold text-black"
-                style={{ background: avatarColors[i % avatarColors.length] }}
-              >
-                {c.user.name.charAt(0)}
-              </div>
-              <div>
-                <b>{c.user.name}</b> <span className="text-[13px] text-muted">· {timeAgoAr(c.createdAt, now)}</span>
-                <div>{c.body}</div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <CommentsSection updateId={u.id} />
       </article>
 
       <aside>
         <div className="rounded-2xl border border-line bg-panel p-4">
           <b>{u.game.name}</b>
+          <div className="mt-2.5">
+            <Suspense fallback={<div className="skeleton h-9 rounded-[10px]" />}>
+              <FollowButton gameId={u.game.id} back={`/updates/${u.id}`} wide />
+            </Suspense>
+          </div>
           <Link
             href={`/games/${u.game.slug}`}
-            className="mt-2.5 block rounded-[10px] bg-accent px-4 py-2 text-center text-sm font-bold text-[#06210f]"
+            className="mt-2 block rounded-[10px] border border-line px-4 py-2 text-center text-sm font-bold hover:border-accent"
           >
             كل تحديثات اللعبة
           </Link>

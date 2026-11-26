@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
 import { JustInRow } from "@/components/JustInRow";
+import { MyGames } from "@/components/MyGames";
 import { SectionTitle } from "@/components/Section";
 import { HomeSkeleton } from "@/components/Skeletons";
 import { UpcomingRow } from "@/components/UpcomingRow";
@@ -73,10 +74,10 @@ async function HomeContent() {
         )}
       </div>
 
-      <SectionTitle note="للمسجّلين — الألعاب اللي تتابعها">⭐ ألعابي</SectionTitle>
-      <div className="rounded-2xl border border-[#1f4d31] bg-gradient-to-l from-panel to-[#10291a] p-4 text-muted">
-        قريباً: سجّل دخول وتابع ألعابك المفضلة عشان تطلع تحديثاتها هنا أول.
-      </div>
+      <SectionTitle>⭐ ألعابي</SectionTitle>
+      <Suspense fallback={<div className="skeleton h-20 rounded-2xl" />}>
+        <MyGames />
+      </Suspense>
 
       <SectionTitle>🕹️ آخر التحديثات</SectionTitle>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
