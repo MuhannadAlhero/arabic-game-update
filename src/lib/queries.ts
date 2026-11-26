@@ -64,6 +64,10 @@ export async function searchGames(q: string) {
   );
 }
 
+export function getAllGames() {
+  return prisma.game.findMany({ orderBy: { name: "asc" }, include: { _count: { select: { updates: true } } } });
+}
+
 export async function getAdminStats(now: Date = new Date()) {
   const dayAgo = new Date(now.getTime() - 24 * 3_600_000);
   const [games, updatesLast24h, drafts, comments] = await Promise.all([

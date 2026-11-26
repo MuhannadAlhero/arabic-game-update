@@ -1,69 +1,70 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { Loading, SectionTitle } from "@/components/Section";
+import { SizeTag, SourceTag } from "@/components/Tags";
+import { UpcomingRow } from "@/components/UpcomingRow";
+import { UpdateCard } from "@/components/UpdateCard";
+import { timeAgoAr } from "@/lib/format";
+import { getLatestUpdates, getUpcomingUpdates } from "@/lib/queries";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <Suspense fallback={<Loading />}>
+      <HomeContent />
+    </Suspense>
+  );
+}
+
+async function HomeContent() {
+  await connection();
+  const now = new Date();
+  const [latest, upcoming] = await Promise.all([getLatestUpdates(13, now), getUpcomingUpdates(4, now)]);
+  const featured = latest.find((u) => u.size === "MAJOR") ?? latest[0];
+  const rest = latest.filter((u) => u.id !== featured?.id).slice(0, 12);
+
+  return (
+    <>
+      <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
+        {featured ? (
+          <Link
+            href={`/updates/${featured.id}`}
+            className={`flex min-h-64 flex-col justify-end rounded-2xl bg-gradient-to-br p-6 ${featured.game.cover}`}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <div className="flex flex-wrap items-center gap-2 text-[13px] text-gray-300">
+              <SizeTag size={featured.size} />
+              <SourceTag source={featured.source} />
+              <span>{timeAgoAr(featured.publishedAt, now)}</span>
+            </div>
+            <h1 className="my-1.5 text-2xl font-bold">
+              {featured.game.name} — {featured.title}
+            </h1>
+            <div className="text-gray-300">💬 {featured._count.comments} تعليق</div>
+          </Link>
+        ) : (
+          <div className="rounded-2xl border border-line bg-panel p-6 text-muted">ما فيه تحديثات للحين.</div>
+        )}
+        <div id="upcoming" className="flex scroll-mt-4 flex-col gap-2.5">
+          <div className="text-sm text-muted">التحديثات القادمة</div>
+          {upcoming.length ? (
+            upcoming.map((u) => <UpcomingRow key={u.id} u={u} now={now} />)
+          ) : (
+            <div className="rounded-xl border border-line bg-panel p-4 text-muted">ما فيه تحديثات معلن عنها حالياً.</div>
+          )}
         </div>
-      </main>
-    </div>
+      </div>
+
+      <SectionTitle note="للمسجّلين — الألعاب اللي تتابعها">ألعابي</SectionTitle>
+      <div className="rounded-2xl border border-[#1f4d31] bg-gradient-to-l from-panel to-[#10291a] p-4 text-muted">
+        قريباً: سجّل دخول وتابع ألعابك المفضلة عشان تطلع تحديثاتها هنا أول.
+      </div>
+
+      <SectionTitle>آخر التحديثات</SectionTitle>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
+        {rest.map((u) => (
+          <UpdateCard key={u.id} u={u} now={now} />
+        ))}
+      </div>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  getAdminStats, getGameBySlug, getLatestUpdates, getUpcomingUpdates, getUpdateById, searchGames,
+  getAdminStats, getAllGames, getGameBySlug, getLatestUpdates, getUpcomingUpdates, getUpdateById, searchGames,
 } from "@/lib/queries";
 
 describe("searchGames", () => {
@@ -67,6 +67,15 @@ describe("getUpdateById", () => {
     expect(u?.game.slug).toBe("counter-strike-2");
     expect(u!.comments.length).toBe(3);
     expect(u!.comments[0].user.name).toBeTruthy();
+  });
+});
+
+describe("getAllGames", () => {
+  it("يرجع كل الألعاب مرتبة بالاسم مع عدد التحديثات", async () => {
+    const games = await getAllGames();
+    expect(games.length).toBe(8);
+    expect(games[0].name).toBe("Apex Legends");
+    expect(games.find((g) => g.slug === "counter-strike-2")?._count.updates).toBe(4);
   });
 });
 
