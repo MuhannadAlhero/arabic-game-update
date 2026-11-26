@@ -21,7 +21,7 @@ export async function MyGames() {
   if (games.length === 0) {
     return (
       <div className={`${box} text-muted`}>
-        للحين ما تتابع أي لعبة. افتح <Link href="/games" className="font-bold text-accent hover:underline">كل الألعاب</Link> واضغط ★ تابع اللعبة.
+        للحين ما تتابع أي لعبة. افتح <Link href="/games" className="font-bold text-accent hover:underline">كل الألعاب</Link> واضغط «تابع اللعبة».
       </div>
     );
   }

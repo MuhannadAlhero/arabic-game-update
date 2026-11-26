@@ -1,5 +1,6 @@
 "use client";
 
+import { RefreshCw } from "lucide-react";
 import { useActionState } from "react";
 import { syncSteamAction, type SyncState } from "@/app/actions/admin";
 
@@ -13,7 +14,7 @@ export function SyncButton() {
         disabled={pending}
         className="flex items-center gap-2 rounded-[10px] bg-accent px-4 py-2 text-sm font-bold text-[#06210f] transition-transform hover:scale-105 disabled:opacity-60"
       >
-        <span className={pending ? "inline-block animate-spin" : ""} aria-hidden="true">🔄</span>
+        <RefreshCw className={`size-4 ${pending ? "animate-spin" : ""}`} aria-hidden="true" />
         {pending ? "جاري السحب من Steam… (حوالي ١٠ ثواني)" : "اسحب آخر التحديثات من Steam"}
       </button>
       {state.message && (

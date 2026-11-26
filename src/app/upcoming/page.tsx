@@ -1,3 +1,4 @@
+import { CalendarDays, CalendarX2, Hourglass, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -17,7 +18,12 @@ export default function UpcomingPage() {
   return (
     <>
       <div className="rise mb-2">
-        <h1 className="text-3xl font-bold">⏳ التحديثات القادمة</h1>
+        <h1 className="flex items-center gap-3 text-3xl font-bold">
+          <span className="grid size-11 place-items-center rounded-xl bg-warn/10 text-warn ring-1 ring-warn/30" aria-hidden="true">
+            <Hourglass className="size-6" />
+          </span>
+          التحديثات القادمة
+        </h1>
         <p className="mt-1 text-muted">المواسم والتحديثات المعلن عنها مع عدّاد تنازلي لموعد نزولها.</p>
       </div>
       <Suspense fallback={<CardsSkeleton count={4} />}>
@@ -57,7 +63,7 @@ async function UpcomingContent() {
 
   return (
     <>
-      <SectionTitle>📅 مواعيد معلنة</SectionTitle>
+      <SectionTitle icon={CalendarDays}>مواعيد معلنة</SectionTitle>
       {upcoming.length ? (
         <div className="grid gap-4 md:grid-cols-2">
           {upcoming.map((u, i) => (
@@ -66,7 +72,7 @@ async function UpcomingContent() {
         </div>
       ) : (
         <div className="rise rounded-2xl border border-dashed border-line bg-panel p-8 text-center">
-          <div className="text-4xl" aria-hidden="true">🗓️</div>
+          <CalendarX2 className="mx-auto size-10 text-muted" aria-hidden="true" strokeWidth={1.5} />
           <div className="mt-2 font-bold">ما فيه مواعيد معلنة حالياً</div>
           <p className="mt-1 text-sm text-muted">
             أول ما ينعلن موعد موسم أو تحديث جديد، بيطلع هنا مع عدّاد تنازلي لين ينزل.
@@ -74,7 +80,7 @@ async function UpcomingContent() {
         </div>
       )}
 
-      <SectionTitle>🏆 آخر المواسم والتحديثات الكبيرة</SectionTitle>
+      <SectionTitle icon={Trophy}>آخر المواسم والتحديثات الكبيرة</SectionTitle>
       {big.length ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
           {big.map((u, i) => (

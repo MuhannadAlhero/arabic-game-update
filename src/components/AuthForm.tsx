@@ -1,5 +1,6 @@
 "use client";
 
+import { LogIn, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 import { logInAction, signUpAction, type AuthState } from "@/app/actions/auth";
@@ -25,8 +26,10 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next: strin
   return (
     <form action={action} className="rise mx-auto w-full max-w-md space-y-4 rounded-2xl border border-line bg-panel p-6 sm:p-8">
       <div className="text-center">
-        <div className="text-4xl" aria-hidden="true">{signup ? "🎮" : "👋"}</div>
-        <h1 className="mt-2 text-2xl font-bold">{signup ? "حساب جديد" : "أهلاً من جديد"}</h1>
+        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-accent/25 to-accent2/15 text-accent ring-1 ring-accent/30" aria-hidden="true">
+          {signup ? <UserPlus className="size-7" strokeWidth={2} /> : <LogIn className="size-7" strokeWidth={2} />}
+        </span>
+        <h1 className="mt-3 text-2xl font-bold">{signup ? "حساب جديد" : "أهلاً من جديد"}</h1>
         <p className="mt-1 text-sm text-muted">
           {signup ? "سجّل عشان تعلّق وتتابع ألعابك المفضلة" : "سجّل دخولك عشان تعلّق وتتابع ألعابك"}
         </p>

@@ -44,7 +44,7 @@ async function Content({ searchParams }: { searchParams: Promise<Record<string, 
   ]);
 
   return (
-    <AdminShell active="updates" title="📰 التحديثات" actions={<Link href="/admin/updates/new" className={btn}>＋ تحديث يدوي</Link>}>
+    <AdminShell active="updates" title="التحديثات" actions={<Link href="/admin/updates/new" className={btn}>تحديث يدوي جديد</Link>}>
       <form className="mb-4 grid gap-2 rounded-2xl border border-line bg-panel p-3 sm:grid-cols-[1fr_1fr_1fr_1.4fr_auto]">
         <select name="game" defaultValue={filter.gameId ?? ""} className={inputCls} aria-label="اللعبة">
           <option value="">كل الألعاب</option>

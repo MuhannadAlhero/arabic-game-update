@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { categoryInfo } from "@/lib/badges";
 import type { UpdateWithGame } from "@/lib/queries";
+import { CategoryIcon } from "./Badges";
 
 /** شريط "عاجل" يمر باستمرار زي قنوات الأخبار. يوقف لما تمر عليه بالماوس. */
 export function NewsTicker({ updates }: { updates: UpdateWithGame[] }) {
   if (updates.length === 0) return null;
   const items = updates.map((u) => (
     <Link key={u.id} href={`/updates/${u.id}`} className="flex shrink-0 items-center gap-2 px-6 hover:text-accent" dir="rtl">
-      <span aria-hidden="true">{categoryInfo(u.category).icon}</span>
+      <CategoryIcon category={u.category} className="size-3.5 text-accent" />
       <b>{u.game.name}</b>
       <span className="text-muted">—</span>
       <span>{u.title}</span>

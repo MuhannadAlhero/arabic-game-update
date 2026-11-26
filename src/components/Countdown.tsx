@@ -17,7 +17,7 @@ export function Countdown({ target, serverNow, compact = false }: { target: stri
   }, []);
 
   const p = countdownParts(new Date(target), now);
-  if (p.done) return <span className="text-sm font-bold text-accent">نزل الحين! 🎮</span>;
+  if (p.done) return <span className="text-sm font-bold text-accent">نزل الحين!</span>;
 
   const units = [
     { v: p.days, l: "يوم" },

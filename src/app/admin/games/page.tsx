@@ -27,7 +27,7 @@ async function Content() {
   });
 
   return (
-    <AdminShell active="games" title="🎮 الألعاب" actions={<Link href="/admin/games/new" className={btn}>＋ لعبة جديدة</Link>}>
+    <AdminShell active="games" title="الألعاب" actions={<Link href="/admin/games/new" className={btn}>لعبة جديدة</Link>}>
       <div className="space-y-2">
         {games.map((g) => (
           <Link key={g.id} href={`/admin/games/${g.id}`} className="flex items-center gap-3 rounded-xl border border-line bg-panel p-2.5 transition-colors hover:border-accent">

@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth/current";
 import { getComments, type CommentView } from "@/lib/comments";
@@ -27,7 +28,7 @@ export async function CommentsSection({ updateId }: { updateId: string }) {
 
   return (
     <section id="comments" className="scroll-mt-20">
-      <SectionTitle note={`${total.toLocaleString("ar")} تعليق`}>💬 النقاش</SectionTitle>
+      <SectionTitle icon={MessageCircle} note={`${total.toLocaleString("ar")} تعليق`}>النقاش</SectionTitle>
       <div className="rounded-2xl border border-line bg-panel p-4">
         {user ? (
           <CommentComposer updateId={updateId} />
@@ -41,7 +42,7 @@ export async function CommentsSection({ updateId }: { updateId: string }) {
           </div>
         )}
         <div className="mt-3">
-          {threads.length === 0 && <p className="py-4 text-center text-muted">ما فيه تعليقات للحين — كن أول واحد يعلّق 🎮</p>}
+          {threads.length === 0 && <p className="py-4 text-center text-muted">ما فيه تعليقات للحين — كن أول واحد يعلّق</p>}
           {threads.map((t) => (
             <CommentItem
               key={t.id}

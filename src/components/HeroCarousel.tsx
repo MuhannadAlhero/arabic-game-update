@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CategoryTag, NewBadge } from "./Badges";
@@ -67,7 +68,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 {s.isNew && <NewBadge />}
                 <CategoryTag category={s.category} />
                 <span>{s.timeAgo}</span>
-                <span>· 💬 {s.comments}</span>
+                <span className="inline-flex items-center gap-1"><MessageCircle className="size-3.5" aria-hidden="true" /> {s.comments}</span>
               </div>
               <h1 dir="auto" className="mt-1.5 text-start text-2xl font-bold sm:text-3xl">
                 {s.title}

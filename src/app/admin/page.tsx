@@ -1,3 +1,4 @@
+import { PenLine, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AdminShell, btnGhost } from "@/components/admin/AdminShell";
@@ -45,7 +46,7 @@ async function Overview() {
   ];
 
   return (
-    <AdminShell active="overview" title="📊 نظرة عامة">
+    <AdminShell active="overview" title="نظرة عامة">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {cards.map((c) => (
           <Link key={c.label} href={c.href} className="rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-accent">
@@ -56,7 +57,7 @@ async function Overview() {
       </div>
 
       <section className="mt-6 rounded-2xl border border-line bg-panel p-5">
-        <h2 className="mb-1 font-bold">🔄 السحب من Steam</h2>
+        <h2 className="mb-1 flex items-center gap-2 font-bold"><RefreshCw className="size-4 text-accent" aria-hidden="true" /> السحب من Steam</h2>
         <p className="mb-3 text-sm text-muted">
           آخر تحديث جديد انسحب: {lastSynced ? timeAgoAr(lastSynced.createdAt, now) : "ما صار للحين"}. يسحب آخر ١٠ إعلانات رسمية لكل لعبة لها رقم Steam.
         </p>
@@ -65,7 +66,7 @@ async function Overview() {
 
       <section className="mt-6">
         <div className="mb-3 flex items-center gap-3">
-          <h2 className="font-bold">✍️ تحتاج ملخص عربي</h2>
+          <h2 className="flex items-center gap-2 font-bold"><PenLine className="size-4 text-warn" aria-hidden="true" /> تحتاج ملخص عربي</h2>
           <Link href="/admin/updates?summary=missing" className="ms-auto text-sm text-accent hover:underline">عرض الكل ←</Link>
         </div>
         <div className="space-y-2">
@@ -76,13 +77,13 @@ async function Overview() {
               <span className="text-xs text-muted">{timeAgoAr(u.publishedAt, now)}</span>
             </Link>
           ))}
-          {needSummary.length === 0 && <p className="text-muted">كل التحديثات لها ملخص 🎉</p>}
+          {needSummary.length === 0 && <p className="text-muted">كل التحديثات لها ملخص.</p>}
         </div>
       </section>
 
       <div className="mt-6 flex flex-wrap gap-2">
-        <Link href="/admin/updates/new" className={btnGhost}>＋ أضف تحديث قادم أو يدوي</Link>
-        <Link href="/admin/games/new" className={btnGhost}>＋ أضف لعبة</Link>
+        <Link href="/admin/updates/new" className={btnGhost}>أضف تحديث قادم أو يدوي</Link>
+        <Link href="/admin/games/new" className={btnGhost}>أضف لعبة</Link>
       </div>
     </AdminShell>
   );

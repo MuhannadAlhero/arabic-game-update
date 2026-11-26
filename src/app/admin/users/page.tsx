@@ -23,7 +23,7 @@ async function Content() {
   const users = await listUsersAdmin();
 
   return (
-    <AdminShell active="users" title="👥 المستخدمين">
+    <AdminShell active="users" title="المستخدمين">
       <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
         <table className="w-full border-collapse text-sm">
           <thead>

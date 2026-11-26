@@ -1,3 +1,4 @@
+import { Gamepad2, Hourglass, Star } from "lucide-react";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { HeroCarousel, type HeroSlide } from "@/components/HeroCarousel";
@@ -56,7 +57,7 @@ async function HomeContent() {
         {upcoming.length ? (
           <div id="upcoming" className="flex scroll-mt-20 flex-col gap-2.5">
             <div className="flex items-center gap-2 text-sm font-bold text-muted">
-              <span aria-hidden="true">⏳</span> التحديثات القادمة
+              <Hourglass className="size-4 text-warn" aria-hidden="true" /> التحديثات القادمة
             </div>
             {upcoming.map((u, i) => (
               <UpcomingRow key={u.id} u={u} now={now} index={i} />
@@ -74,12 +75,12 @@ async function HomeContent() {
         )}
       </div>
 
-      <SectionTitle>⭐ ألعابي</SectionTitle>
+      <SectionTitle icon={Star}>ألعابي</SectionTitle>
       <Suspense fallback={<div className="skeleton h-20 rounded-2xl" />}>
         <MyGames />
       </Suspense>
 
-      <SectionTitle>🕹️ آخر التحديثات</SectionTitle>
+      <SectionTitle icon={Gamepad2}>آخر التحديثات</SectionTitle>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
         {rest.map((u, i) => (
           <UpdateCard key={u.id} u={u} now={now} index={i} />

@@ -17,7 +17,7 @@ export default function NewGamePage() {
 async function Content() {
   await requireAdminPage("/admin/games/new");
   return (
-    <AdminShell active="games" title="＋ لعبة جديدة">
+    <AdminShell active="games" title="لعبة جديدة">
       <p className="mb-4 text-sm text-muted">
         لو اللعبة على Steam، حط رقمها وبعدها اضغط «اسحب من Steam» في النظرة العامة عشان تنسحب تحديثاتها. لو مو على Steam (مثل Fortnite وValorant)، حط رابط صورة وأضف تحديثاتها يدوياً.
       </p>

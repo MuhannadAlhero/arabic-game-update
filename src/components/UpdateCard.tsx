@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { isHot, isNew } from "@/lib/badges";
 import { parseBBCode, toPlainText } from "@/lib/bbcode";
@@ -39,7 +40,7 @@ export function UpdateCard({ u, now, index = 0 }: { u: UpdateWithGame; now: Date
           <CategoryTag category={u.category} />
           <SourceTag source={u.source} />
           <span>{timeAgoAr(u.publishedAt, now)}</span>
-          {isHot(u._count.comments) ? <HotBadge count={u._count.comments} /> : u._count.comments > 0 && <span>· 💬 {u._count.comments}</span>}
+          {isHot(u._count.comments) ? <HotBadge count={u._count.comments} /> : u._count.comments > 0 && <span className="inline-flex items-center gap-1"><MessageCircle className="size-3.5" aria-hidden="true" /> {u._count.comments}</span>}
         </div>
       </div>
     </Link>

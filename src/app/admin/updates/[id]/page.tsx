@@ -33,7 +33,8 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   return (
     <AdminShell
       active="updates"
-      title={`✏️ ${u.game.name}`}
+      title={u.game.name}
+      editing
       actions={
         <>
           <Link href={`/updates/${u.id}`} className={btnGhost}>عرض في الموقع ↗</Link>
@@ -68,7 +69,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
       />
       {steam && (
         <details className="mt-6 rounded-2xl border border-line bg-panel p-5">
-          <summary className="cursor-pointer font-bold">📜 النص الرسمي من Steam (للرجوع له وأنت تكتب الملخص)</summary>
+          <summary className="cursor-pointer font-bold">النص الرسمي من Steam (للرجوع له وأنت تكتب الملخص)</summary>
           <div className="mt-4">
             <PatchNotes raw={u.originalText} />
           </div>

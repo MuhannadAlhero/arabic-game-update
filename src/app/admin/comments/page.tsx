@@ -24,7 +24,7 @@ async function Content() {
   const comments = await listCommentsAdmin(100);
 
   return (
-    <AdminShell active="comments" title="💬 آخر التعليقات">
+    <AdminShell active="comments" title="آخر التعليقات">
       <div className="space-y-2">
         {comments.map((c) => (
           <div key={c.id} className="flex gap-3 rounded-xl border border-line bg-panel p-3">
@@ -41,7 +41,7 @@ async function Content() {
                 <Link href={`/updates/${c.update.id}#comments`} className="text-accent hover:underline">
                   {c.update.game.name} — <span dir="auto">{c.update.title}</span>
                 </Link>
-                {" · "}👍 {c._count.likes} · {c._count.replies} رد
+                {" · "}{c._count.likes} إعجاب · {c._count.replies} رد
               </div>
             </div>
             <ConfirmForm

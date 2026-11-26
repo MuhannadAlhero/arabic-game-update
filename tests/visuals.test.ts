@@ -68,14 +68,14 @@ describe("isHot", () => {
 
 describe("categoryInfo", () => {
   it("يعطي اسم عربي وأيقونة لكل تصنيف", () => {
-    expect(categoryInfo("SEASON")).toMatchObject({ label: "موسم جديد", icon: "🏆" });
-    expect(categoryInfo("BALANCE")).toMatchObject({ label: "توازن", icon: "⚖️" });
-    expect(categoryInfo("PATCH")).toMatchObject({ label: "إصلاحات", icon: "🔧" });
-    expect(categoryInfo("EXPANSION")).toMatchObject({ label: "توسعة", icon: "🗺️" });
-    expect(categoryInfo("EVENT")).toMatchObject({ label: "فعالية", icon: "🎉" });
+    expect(categoryInfo("SEASON")).toMatchObject({ label: "موسم جديد", icon: "trophy" });
+    expect(categoryInfo("BALANCE")).toMatchObject({ label: "توازن", icon: "scale" });
+    expect(categoryInfo("PATCH")).toMatchObject({ label: "إصلاحات", icon: "wrench" });
+    expect(categoryInfo("EXPANSION")).toMatchObject({ label: "توسعة", icon: "map" });
+    expect(categoryInfo("EVENT")).toMatchObject({ label: "فعالية", icon: "party" });
   });
   it("تصنيف غير معروف يرجع \"تحديث\"", () => {
-    expect(categoryInfo("WHATEVER")).toMatchObject({ label: "تحديث", icon: "📦" });
+    expect(categoryInfo("WHATEVER")).toMatchObject({ label: "تحديث", icon: "package" });
   });
 });
 

@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import { Suspense } from "react";
 import { Logo } from "./Logo";
 import { NavLinks, NavLinksFallback } from "./NavLinks";
@@ -10,13 +11,14 @@ export function Header() {
       <Suspense fallback={<NavLinksFallback />}>
         <NavLinks />
       </Suspense>
-      <form action="/search" className="ms-auto w-full max-w-md flex-1 sm:w-auto">
+      <form action="/search" className="relative ms-auto w-full max-w-md flex-1 sm:w-auto">
+        <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
         <input
           name="q"
           type="search"
-          placeholder="🔍 ابحث عن لعبة…"
+          placeholder="ابحث عن لعبة…"
           aria-label="ابحث عن لعبة"
-          className="w-full rounded-[10px] border border-line bg-bg px-3.5 py-2 text-ink transition-shadow placeholder:text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(74,222,128,0.2)] focus:outline-none"
+          className="w-full rounded-[10px] border border-line bg-bg py-2 ps-9 pe-3.5 text-ink transition-shadow placeholder:text-muted focus:border-accent focus:shadow-[0_0_0_3px_rgba(74,222,128,0.2)] focus:outline-none"
         />
       </form>
       <Suspense fallback={<div className="skeleton h-9 w-40 rounded-[10px]" />}>

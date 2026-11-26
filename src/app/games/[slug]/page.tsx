@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -85,7 +86,7 @@ async function GameContent({ params }: { params: Promise<{ slug: string }> }) {
                 <Countdown target={u.publishedAt.toISOString()} serverNow={now.toISOString()} compact />
               ) : (
                 <div className="text-[13px] text-muted">
-                  {isHot(u._count.comments) ? <HotBadge count={u._count.comments} /> : <>💬 {u._count.comments} تعليق</>}
+                  {isHot(u._count.comments) ? <HotBadge count={u._count.comments} /> : <span className="inline-flex items-center gap-1"><MessageCircle className="size-3.5" aria-hidden="true" /> {u._count.comments} تعليق</span>}
                 </div>
               )}
             </Link>

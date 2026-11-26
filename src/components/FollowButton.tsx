@@ -1,3 +1,4 @@
+import { Check, Star } from "lucide-react";
 import { toggleFollowAction } from "@/app/actions/follows";
 import { getCurrentUser } from "@/lib/auth/current";
 import { isFollowing } from "@/lib/follows";
@@ -17,7 +18,10 @@ export async function FollowButton({ gameId, back, wide = false }: { gameId: str
           following ? "border border-accent bg-accent/10 text-accent" : "bg-accent text-[#06210f]"
         }`}
       >
-        {following ? "✓ تتابعها" : "★ تابع اللعبة"}
+        <span className="inline-flex items-center gap-1.5">
+          {following ? <Check className="size-4" aria-hidden="true" strokeWidth={3} /> : <Star className="size-4" aria-hidden="true" strokeWidth={2.5} />}
+          {following ? "تتابعها" : "تابع اللعبة"}
+        </span>
       </button>
     </form>
   );

@@ -1,3 +1,4 @@
+import { ScrollText, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -67,16 +68,17 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
           {u.summaryAr ? (
             <>
               <div className="text-xs text-accent2">
-                ✦ ملخص عربي {u.summaryStatus === "AI_DRAFT" ? "(مسودة ذكاء اصطناعي)" : "(راجعه فريق الموقع)"}
+                <Sparkles className="inline size-3.5" aria-hidden="true" /> ملخص عربي {u.summaryStatus === "AI_DRAFT" ? "(مسودة ذكاء اصطناعي)" : "(راجعه فريق الموقع)"}
               </div>
               <Summary text={u.summaryAr} />
             </>
           ) : (
-            <div className="text-muted">✦ الملخص العربي جاي قريباً — وتحت تفاصيل التحديث الرسمية كاملة بالصور.</div>
+            <div className="flex items-center gap-2 text-muted"><Sparkles className="size-4 shrink-0 text-accent2" aria-hidden="true" /> الملخص العربي جاي قريباً — وتحت تفاصيل التحديث الرسمية كاملة بالصور.</div>
           )}
         </div>
 
         <SectionTitle
+          icon={ScrollText}
           note={
             u.sourceUrl ? (
               <a href={u.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent2 hover:underline">
@@ -85,7 +87,7 @@ async function UpdateContent({ params }: { params: Promise<{ id: string }> }) {
             ) : undefined
           }
         >
-          📜 التفاصيل الرسمية
+          التفاصيل الرسمية
         </SectionTitle>
         <div className="rounded-2xl border border-line bg-panel p-5">
           <PatchNotes raw={u.originalText} />

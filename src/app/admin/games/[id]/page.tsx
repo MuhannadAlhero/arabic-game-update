@@ -28,7 +28,8 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   return (
     <AdminShell
       active="games"
-      title={`✏️ ${g.name}`}
+      title={g.name}
+      editing
       actions={
         <>
           <Link href={`/games/${g.slug}`} className={btnGhost}>عرض في الموقع ↗</Link>

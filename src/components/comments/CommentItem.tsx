@@ -1,5 +1,6 @@
 "use client";
 
+import { ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { deleteCommentAction, toggleLikeAction } from "@/app/actions/comments";
@@ -42,14 +43,14 @@ function Actions({ c, onReply, loginHref }: { c: CommentData; onReply?: () => vo
             aria-pressed={c.likedByMe}
             className={`flex items-center gap-1 rounded-md px-1.5 transition-colors hover:text-accent ${c.likedByMe ? "font-bold text-accent" : ""}`}
           >
-            👍 <span>{c.likeCount || ""}</span>
+            <ThumbsUp className={`size-4 ${c.likedByMe ? "fill-accent/30" : ""}`} aria-hidden="true" /> <span>{c.likeCount || ""}</span>
             <span className="sr-only">{c.likedByMe ? "إلغاء الإعجاب" : "إعجاب"}</span>
           </button>
         </form>
       ) : loginHref ? (
-        <Link href={loginHref} className="flex items-center gap-1 px-1.5 hover:text-accent">👍 {c.likeCount || ""}</Link>
+        <Link href={loginHref} className="flex items-center gap-1 px-1.5 hover:text-accent"><ThumbsUp className="size-4" aria-hidden="true" /> {c.likeCount || ""}<span className="sr-only">إعجاب</span></Link>
       ) : (
-        <span className="flex items-center gap-1 px-1.5">👍 {c.likeCount || ""}</span>
+        <span className="flex items-center gap-1 px-1.5"><ThumbsUp className="size-4" aria-hidden="true" /> {c.likeCount || ""}</span>
       )}
       {onReply && (
         <button type="button" onClick={onReply} className="hover:text-accent">رد</button>

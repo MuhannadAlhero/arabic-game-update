@@ -19,7 +19,7 @@ async function Content() {
   await requireAdminPage("/admin/updates/new");
   const games = await prisma.game.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } });
   return (
-    <AdminShell active="new-update" title="＋ تحديث يدوي">
+    <AdminShell active="new-update" title="تحديث يدوي">
       <p className="mb-4 text-sm text-muted">
         للتحديثات القادمة المعلن عنها (مع عدّاد تنازلي)، أو لأخبار الألعاب اللي مو على Steam.
       </p>

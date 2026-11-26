@@ -60,12 +60,12 @@ export function SelectField({
 }
 
 export const CATEGORY_OPTIONS = [
-  { value: "SEASON", label: "🏆 موسم جديد" },
-  { value: "BALANCE", label: "⚖️ توازن" },
-  { value: "PATCH", label: "🔧 إصلاحات" },
-  { value: "EXPANSION", label: "🗺️ توسعة" },
-  { value: "EVENT", label: "🎉 فعالية" },
-  { value: "GENERAL", label: "📦 تحديث عام" },
+  { value: "SEASON", label: "موسم جديد" },
+  { value: "BALANCE", label: "توازن" },
+  { value: "PATCH", label: "إصلاحات" },
+  { value: "EXPANSION", label: "توسعة" },
+  { value: "EVENT", label: "فعالية" },
+  { value: "GENERAL", label: "تحديث عام" },
 ];
 
 export const SIZE_OPTIONS = [
