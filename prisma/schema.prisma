@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Game {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  name       String
+  aliases    String   @default("") // أسماء مختصرة مفصولة بفواصل، مثل "cs2,csgo"
+  steamAppId Int?     @unique
+  cover      String   // تدرّج لوني مؤقت لين تجي صور الألعاب
+  genre      String
+  createdAt  DateTime @default(now())
+  updates    Update[]
+  follows    Follow[]
+}
+
+model Update {
+  id            String    @id @default(cuid())
+  gameId        String
+  game          Game      @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  title         String
+  summaryAr     String?
+  summaryStatus String    @default("NONE") // NONE | AI_DRAFT | REVIEWED
+  originalText  String
+  source        String    // STEAM | MANUAL
+  sourceUrl     String?
+  size          String    @default("MINOR") // MAJOR | MINOR | PATCH
+  publishedAt   DateTime
+  isUpcoming    Boolean   @default(false)
+  externalId    String?   @unique
+  createdAt     DateTime  @default(now())
+  comments      Comment[]
+
+  @@index([publishedAt])
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("USER") // USER | ADMIN
+  createdAt    DateTime  @default(now())
+  comments     Comment[]
+  follows      Follow[]
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  updateId  String
+  update    Update   @relation(fields: [updateId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model Follow {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId    String
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, gameId])
+}
