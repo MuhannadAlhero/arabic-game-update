@@ -18,6 +18,19 @@ export function getLatestUpdates(limit: number, now: Date = new Date()): Promise
   });
 }
 
+/** التحديثات الكبيرة والمواسم والتوسعات والفعاليات اللي نزلت، الأحدث أولاً */
+export function getBigUpdates(limit: number, now: Date = new Date()): Promise<UpdateWithGame[]> {
+  return prisma.update.findMany({
+    where: {
+      publishedAt: { lte: now },
+      OR: [{ size: "MAJOR" }, { category: { in: ["SEASON", "EXPANSION", "EVENT"] } }],
+    },
+    orderBy: { publishedAt: "desc" },
+    take: limit,
+    include: withGame,
+  });
+}
+
 /** التحديثات المعلن عنها اللي ما جا وقتها، الأقرب أولاً */
 export function getUpcomingUpdates(limit: number, now: Date = new Date()): Promise<UpdateWithGame[]> {
   return prisma.update.findMany({

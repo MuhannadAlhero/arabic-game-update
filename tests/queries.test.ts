@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  getAdminStats, getAllGames, getGameBySlug, getLatestUpdates, getUpcomingUpdates, getUpdateById, searchGames,
+  getAdminStats, getAllGames, getBigUpdates, getGameBySlug, getLatestUpdates, getUpcomingUpdates, getUpdateById, searchGames,
 } from "@/lib/queries";
 
 describe("searchGames", () => {
@@ -29,6 +29,17 @@ describe("getUpcomingUpdates", () => {
     expect(r.every((u) => u.publishedAt > new Date())).toBe(true);
     expect(r.map((u) => u.game.slug)).toEqual(["dota-2", "fortnite", "counter-strike-2", "valorant"]);
     expect(r.some((u) => u.title.includes("كان قادماً"))).toBe(false);
+  });
+});
+
+describe("getBigUpdates", () => {
+  it("يرجع التحديثات الكبيرة والمواسم والفعاليات اللي نزلت، الأحدث أولاً", async () => {
+    const r = await getBigUpdates(20);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r[0].game.slug).toBe("cyberpunk-2077");
+    expect(r.every((u) => u.size === "MAJOR" || ["SEASON", "EXPANSION", "EVENT"].includes(u.category))).toBe(true);
+    expect(r.every((u) => u.publishedAt <= new Date())).toBe(true);
+    expect(r.some((u) => u.category === "PATCH" && u.size !== "MAJOR")).toBe(false);
   });
 });
 

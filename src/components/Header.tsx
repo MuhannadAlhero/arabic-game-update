@@ -1,17 +1,11 @@
-import Link from "next/link";
 import { Logo } from "./Logo";
-
-const navLink = "relative py-1 hover:text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-right after:scale-x-0 after:bg-accent after:transition-transform hover:after:scale-x-100";
+import { NavLinks } from "./NavLinks";
 
 export function Header() {
   return (
     <header className="sticky top-0 z-30 flex flex-wrap items-center gap-4 border-b border-line bg-panel/90 px-4 py-3 backdrop-blur sm:px-7">
       <Logo />
-      <nav className="flex gap-4 text-[15px] text-muted">
-        <Link href="/" className={navLink}>الرئيسية</Link>
-        <Link href="/#upcoming" className={navLink}>التحديثات القادمة</Link>
-        <Link href="/games" className={navLink}>كل الألعاب</Link>
-      </nav>
+      <NavLinks />
       <form action="/search" className="ms-auto w-full max-w-md flex-1 sm:w-auto">
         <input
           name="q"
