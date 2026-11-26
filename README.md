@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# باتش. — تحديثات الألعاب بالعربي
 
-## Getting Started
+موقع عربي يجمع أخبار وتحديثات الألعاب في مكان واحد: كل تحديث له ملخص عربي، والنص الأصلي كامل، ونقاش بين اللاعبين.
 
-First, run the development server:
+> **الحالة:** المرحلة الأولى (الأساس) — الموقع يشتغل ببيانات تجريبية.
+
+## الميزات
+
+- الرئيسية: أبرز تحديث، والتحديثات القادمة مع عدّاد الأيام، وآخر التحديثات
+- صفحة لكل لعبة فيها كل تحديثاتها بخط زمني
+- صفحة لكل تحديث: ملخص عربي، والنص الأصلي، والتعليقات
+- بحث بالاسم العربي أو الإنجليزي أو المختصر (مثل `cs2`)
+- لوحة تحكم (عرض فقط حالياً)
+
+## الأدوات
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Prisma 7 + SQLite · Vitest
+
+## التشغيل محلياً
 
 ```bash
+npm install
+cp .env.example .env
+npx prisma migrate dev
+npx prisma db seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+بعدها افتح http://localhost:3000. لوحة التحكم على `/admin`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+الاختبارات:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm test
+```
 
-## Learn More
+## المراحل
 
-To learn more about Next.js, take a look at the following resources:
+1. ✅ الأساس: قاعدة البيانات والصفحات ببيانات تجريبية
+2. ⏳ سحب التحديثات تلقائياً من Steam
+3. ⏳ الحسابات والتعليقات ومتابعة الألعاب
+4. ⏳ لوحة تحكم كاملة (إضافة وتعديل ومراجعة)
+5. ⏳ ملخصات عربية بالذكاء الاصطناعي
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+التصميم الكامل موجود في [`docs/design.md`](docs/design.md)، والرسم المبدئي في [`mockup/index.html`](mockup/index.html).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## English
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Patch.** is an Arabic (RTL) gaming news site focused on game updates. Each update gets an Arabic summary, the original patch notes, and a comment thread. Steam updates will be fetched automatically, with manual entries for upcoming updates and non-Steam games.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js 16, TypeScript, Tailwind CSS 4, Prisma 7 (SQLite locally, PostgreSQL in production) and Vitest.
