@@ -55,3 +55,6 @@ next-env.d.ts
 /mockup/
 AGENTS.md
 CLAUDE.md
+
+.vercel
+.env*

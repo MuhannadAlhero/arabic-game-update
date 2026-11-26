@@ -1,5 +1,7 @@
 # Gamer News — تحديثات الألعاب بالعربي
 
+**الموقع:** https://gamer-news-kappa.vercel.app
+
 موقع عربي يجمع أخبار وتحديثات الألعاب في مكان واحد: كل تحديث له ملخص عربي، والنص الأصلي كامل، ونقاش بين اللاعبين.
 
 > **الحالة:** المرحلة الرابعة — تحديثات حقيقية من Steam، حسابات وتعليقات، ولوحة تحكم كاملة.
@@ -26,13 +28,13 @@
 
 ## الأدوات
 
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Prisma 7 + SQLite · Vitest
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Prisma 7 + PostgreSQL (Neon) · Vitest · Vercel
 
 ## التشغيل محلياً
 
 ```bash
 npm install
-cp .env.example .env
+cp .env.example .env   # وحط فيه رابط قاعدة PostgreSQL
 npx prisma migrate dev
 npx prisma db seed
 npm run sync:steam
@@ -74,4 +76,4 @@ npm test
 
 **Gamer News** (جيمر نيوز) is an Arabic (RTL) gaming news site focused on game updates. Each update gets an Arabic summary, the original patch notes, and a comment thread. Steam updates will be fetched automatically, with manual entries for upcoming updates and non-Steam games.
 
-Built with Next.js 16, TypeScript, Tailwind CSS 4, Prisma 7 (SQLite locally, PostgreSQL in production) and Vitest.
+Built with Next.js 16, TypeScript, Tailwind CSS 4, Prisma 7 + PostgreSQL (Neon) and Vitest, deployed on Vercel. Live: https://gamer-news-kappa.vercel.app
