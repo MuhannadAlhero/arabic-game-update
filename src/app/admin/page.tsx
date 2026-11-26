@@ -1,103 +1,89 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { connection } from "next/server";
-import { notFound, redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth/current";
-import { CardsSkeleton } from "@/components/Skeletons";
-import { SourceTag } from "@/components/Tags";
+import { AdminShell, btnGhost } from "@/components/admin/AdminShell";
+import { SyncButton } from "@/components/admin/SyncButton";
+import { PageSkeleton } from "@/components/Skeletons";
+import { listUpdatesAdmin } from "@/lib/admin/data";
+import { requireAdminPage } from "@/lib/auth/require";
+import { prisma } from "@/lib/db";
 import { timeAgoAr } from "@/lib/format";
-import { getAdminStats, getLatestUpdates } from "@/lib/queries";
 
 export const metadata = { title: "لوحة التحكم", robots: { index: false } };
 
-const menu = ["نظرة عامة", "الألعاب", "التحديثات", "+ تحديث يدوي", "التعليقات", "المستخدمين", "سحب Steam"];
-
 export default function AdminPage() {
   return (
-    <Suspense fallback={<CardsSkeleton />}>
-      <AdminContent />
+    <Suspense fallback={<PageSkeleton />}>
+      <Overview />
     </Suspense>
   );
 }
 
-async function AdminContent() {
-  await connection();
-  const user = await getCurrentUser();
-  if (!user) redirect("/login?next=/admin");
-  if (user.role !== "ADMIN") notFound();
+async function Overview() {
+  await requireAdminPage();
   const now = new Date();
-  const [stats, updates] = await Promise.all([getAdminStats(now), getLatestUpdates(10, now)]);
+  const dayAgo = new Date(now.getTime() - 86_400_000);
+  const [games, updates, last24h, missing, upcoming, users, comments, lastSynced, needSummary] = await Promise.all([
+    prisma.game.count(),
+    prisma.update.count(),
+    prisma.update.count({ where: { publishedAt: { gte: dayAgo, lte: now } } }),
+    prisma.update.count({ where: { summaryAr: null } }),
+    prisma.update.count({ where: { isUpcoming: true, publishedAt: { gt: now } } }),
+    prisma.user.count(),
+    prisma.comment.count(),
+    prisma.update.findFirst({ where: { source: "STEAM" }, orderBy: { createdAt: "desc" }, select: { createdAt: true } }),
+    listUpdatesAdmin({ summary: "missing" }, 6),
+  ]);
+
   const cards = [
-    { label: "الألعاب", value: stats.games, color: "" },
-    { label: "تحديثات آخر ٢٤ ساعة", value: stats.updatesLast24h, color: "" },
-    { label: "ملخصات تنتظر مراجعة", value: stats.drafts, color: "text-accent2" },
-    { label: "التعليقات", value: stats.comments, color: "text-warn" },
+    { label: "الألعاب", value: games, href: "/admin/games" },
+    { label: "كل التحديثات", value: updates, href: "/admin/updates" },
+    { label: "آخر ٢٤ ساعة", value: last24h, href: "/admin/updates" },
+    { label: "بدون ملخص عربي", value: missing, href: "/admin/updates?summary=missing", tone: "text-warn" },
+    { label: "قادمة معلنة", value: upcoming, href: "/upcoming", tone: "text-accent2" },
+    { label: "المستخدمين", value: users, href: "/admin/users" },
+    { label: "التعليقات", value: comments, href: "/admin/comments" },
   ];
 
   return (
-    <>
-      <div className="mb-5 rounded-xl border border-[#5a4714] bg-[#2b2410] px-4 py-2.5 text-sm text-warn">
-        لوحة التحكم للعرض فقط حالياً — التعديل وإضافة التحديثات يدوياً يجون في المرحلة الرابعة.
+    <AdminShell active="overview" title="📊 نظرة عامة">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {cards.map((c) => (
+          <Link key={c.label} href={c.href} className="rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-accent">
+            <span className="text-[13px] text-muted">{c.label}</span>
+            <b className={`block text-3xl ${c.tone ?? ""}`}>{c.value.toLocaleString("ar")}</b>
+          </Link>
+        ))}
       </div>
-      <div className="grid gap-5 md:grid-cols-[210px_1fr]">
-        <aside className="flex flex-row flex-wrap gap-1 md:flex-col">
-          {menu.map((m, i) => (
-            <div key={m} className={`rounded-lg px-3 py-2 ${i === 0 ? "bg-panel2 text-ink" : "text-muted"}`}>
-              {m}
-            </div>
-          ))}
-        </aside>
-        <div>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {cards.map((c) => (
-              <div key={c.label} className="rounded-2xl border border-line bg-panel p-4">
-                <span className="text-[13px] text-muted">{c.label}</span>
-                <b className={`block text-3xl ${c.color}`}>{c.value.toLocaleString("ar")}</b>
-              </div>
-            ))}
-          </div>
 
-          <h2 className="mb-3 mt-7 text-xl font-bold">آخر التحديثات</h2>
-          <div className="overflow-x-auto rounded-2xl border border-line bg-panel px-1.5">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="text-muted">
-                  {["اللعبة", "العنوان", "المصدر", "الملخص", "التاريخ"].map((h) => (
-                    <th key={h} className="border-b border-line p-2.5 text-start font-medium">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {updates.map((u) => (
-                  <tr key={u.id}>
-                    <td className="border-b border-line p-2.5">{u.game.name}</td>
-                    <td className="border-b border-line p-2.5">
-                      <Link href={`/updates/${u.id}`} className="hover:text-accent">
-                        {u.title}
-                      </Link>
-                    </td>
-                    <td className="border-b border-line p-2.5">
-                      <SourceTag source={u.source} />
-                    </td>
-                    <td className="border-b border-line p-2.5">
-                      <SummaryStatus status={u.summaryStatus} />
-                    </td>
-                    <td className="border-b border-line p-2.5 text-muted">{timeAgoAr(u.publishedAt, now)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      <section className="mt-6 rounded-2xl border border-line bg-panel p-5">
+        <h2 className="mb-1 font-bold">🔄 السحب من Steam</h2>
+        <p className="mb-3 text-sm text-muted">
+          آخر تحديث جديد انسحب: {lastSynced ? timeAgoAr(lastSynced.createdAt, now) : "ما صار للحين"}. يسحب آخر ١٠ إعلانات رسمية لكل لعبة لها رقم Steam.
+        </p>
+        <SyncButton />
+      </section>
+
+      <section className="mt-6">
+        <div className="mb-3 flex items-center gap-3">
+          <h2 className="font-bold">✍️ تحتاج ملخص عربي</h2>
+          <Link href="/admin/updates?summary=missing" className="ms-auto text-sm text-accent hover:underline">عرض الكل ←</Link>
         </div>
-      </div>
-    </>
-  );
-}
+        <div className="space-y-2">
+          {needSummary.map((u) => (
+            <Link key={u.id} href={`/admin/updates/${u.id}`} className="flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3 hover:border-accent">
+              <span className="text-xs font-bold text-accent">{u.game.name}</span>
+              <span dir="auto" className="flex-1 truncate text-start">{u.title}</span>
+              <span className="text-xs text-muted">{timeAgoAr(u.publishedAt, now)}</span>
+            </Link>
+          ))}
+          {needSummary.length === 0 && <p className="text-muted">كل التحديثات لها ملخص 🎉</p>}
+        </div>
+      </section>
 
-function SummaryStatus({ status }: { status: string }) {
-  if (status === "REVIEWED") return <span className="rounded-md bg-[#10291a] px-2 py-0.5 text-xs text-accent">تمت المراجعة</span>;
-  if (status === "AI_DRAFT") return <span className="rounded-md bg-[#0f2a3a] px-2 py-0.5 text-xs text-accent2">مسودة AI</span>;
-  return <span className="rounded-md bg-panel2 px-2 py-0.5 text-xs text-muted">بدون ملخص</span>;
+      <div className="mt-6 flex flex-wrap gap-2">
+        <Link href="/admin/updates/new" className={btnGhost}>＋ أضف تحديث قادم أو يدوي</Link>
+        <Link href="/admin/games/new" className={btnGhost}>＋ أضف لعبة</Link>
+      </div>
+    </AdminShell>
+  );
 }

@@ -73,11 +73,15 @@ describe("syncSteamGame", () => {
 
     expect(await syncSteamGame(game, { fetchImpl: fake })).toEqual({ created: 2, updated: 0 });
 
-    await prisma.update.update({ where: { externalId: "steam:s1" }, data: { summaryAr: "ملخص الأدمن", summaryStatus: "REVIEWED" } });
+    await prisma.update.update({
+      where: { externalId: "steam:s1" },
+      data: { summaryAr: "ملخص الأدمن", summaryStatus: "REVIEWED", category: "EVENT", size: "MAJOR" },
+    });
     expect(await syncSteamGame(game, { fetchImpl: fake })).toEqual({ created: 0, updated: 2 });
 
     const s1 = await prisma.update.findUnique({ where: { externalId: "steam:s1" } });
-    expect(s1).toMatchObject({ summaryAr: "ملخص الأدمن", summaryStatus: "REVIEWED" });
+    // تعديلات الأدمن (الملخص والتصنيف والحجم) ما تنمسح مع السحب الجديد
+    expect(s1).toMatchObject({ summaryAr: "ملخص الأدمن", summaryStatus: "REVIEWED", category: "EVENT", size: "MAJOR" });
     expect(await prisma.update.count({ where: { gameId: game.id } })).toBe(2);
     await prisma.game.delete({ where: { id: game.id } });
   });

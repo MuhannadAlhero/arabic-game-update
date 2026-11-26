@@ -1,7 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { getCurrentUser } from "@/lib/auth/current";
+import { getActionUser as getCurrentUser } from "@/lib/auth/current";
 import { addComment, deleteComment, toggleLike } from "@/lib/comments";
 
 export type CommentFormState = { error?: string; sent?: number; body?: string; tries?: number };

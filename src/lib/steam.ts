@@ -79,7 +79,9 @@ export async function syncSteamGame(game: { id: string; steamAppId: number | nul
     const data = toUpdateData(item, game.id);
     const existing = await prisma.update.findUnique({ where: { externalId: data.externalId }, select: { id: true } });
     if (existing) {
-      await prisma.update.update({ where: { id: existing.id }, data });
+      // نحدّث نص الإعلان فقط؛ التصنيف والحجم والملخص ممكن الأدمن عدّلها فما نلمسها
+      const { title, originalText, sourceUrl, imageUrl, publishedAt } = data;
+      await prisma.update.update({ where: { id: existing.id }, data: { title, originalText, sourceUrl, imageUrl, publishedAt } });
       updated++;
     } else {
       await prisma.update.create({ data });

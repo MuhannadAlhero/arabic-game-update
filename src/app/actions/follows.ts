@@ -2,7 +2,7 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth/current";
+import { getActionUser as getCurrentUser } from "@/lib/auth/current";
 import { toggleFollow } from "@/lib/follows";
 import { safePath } from "@/lib/safe-path";
 
